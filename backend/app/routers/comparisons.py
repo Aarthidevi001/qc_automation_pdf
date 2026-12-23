@@ -76,7 +76,8 @@ async def download_report(comparison_id: str) -> Response:
 
 def _keep_mismatches(result, original_marks, revised_marks) -> None:
     """PDF check shows only wrong values: no missing/extra tags, and a blank input has nothing to check."""
-    kept = [d for d in result.differences if d.changeType == "changed" and d.originalValue]
+    kept = [d for d in result.differences if d.changeType == "changed" and d.originalValue
+            and d.columnName in revised_marks[d.revisedRow]]
     for d in kept:
         d.originalPage = original_marks[d.originalRow].get(d.columnName, (None,))[0]
         d.revisedPage = revised_marks[d.revisedRow].get(d.columnName, (None,))[0]
