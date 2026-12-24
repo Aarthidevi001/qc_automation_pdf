@@ -1,17 +1,8 @@
 import { SearchIcon } from '@/components/ui/icons'
-import { cn } from '@/utils/cn'
-import type { ChangeType } from '@/types/domain'
 import type { UseDifferenceFiltersResult } from '@/hooks/useDifferenceFilters'
 
-const FILTER_OPTIONS: { type: ChangeType; label: string }[] = [
-  { type: 'changed', label: 'Changed' },
-  { type: 'added', label: 'Added' },
-  { type: 'removed', label: 'Removed' },
-  { type: 'error', label: 'Errors' },
-]
-
-export function DifferencesToolbar({ filters, setQuery, toggleChangeType, clear }: UseDifferenceFiltersResult) {
-  const hasActiveFilters = filters.query !== '' || filters.changeTypes.length > 0
+export function DifferencesToolbar({ filters, setQuery, clear }: UseDifferenceFiltersResult) {
+  const hasActiveFilters = filters.query !== ''
 
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -27,23 +18,6 @@ export function DifferencesToolbar({ filters, setQuery, toggleChangeType, clear 
         />
       </div>
       <div className="flex flex-wrap items-center gap-1.5">
-        {FILTER_OPTIONS.map(({ type, label }) => {
-          const active = filters.changeTypes.includes(type)
-          return (
-            <button
-              key={type}
-              type="button"
-              aria-pressed={active}
-              onClick={() => toggleChangeType(type)}
-              className={cn(
-                'rounded-full border px-3 py-1 text-xs font-medium transition-colors duration-150',
-                active ? 'border-brand-500 bg-brand-100 text-brand-800' : 'border-line-strong bg-surface text-ink-soft hover:border-brand-500',
-              )}
-            >
-              {label}
-            </button>
-          )
-        })}
         {hasActiveFilters && (
           <button type="button" onClick={clear} className="px-2 text-xs font-medium text-ink-faint underline hover:text-ink">
             Clear

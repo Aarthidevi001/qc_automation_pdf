@@ -22,13 +22,13 @@ function ValueCell({ value, emphasis }: { value: string | null; emphasis?: 'add'
   )
 }
 
-export function DifferencesTable({ rows }: { rows: DifferenceRow[] }) {
+export function DifferencesTable({ rows, onView }: { rows: DifferenceRow[]; onView: (row: DifferenceRow) => void }) {
   if (rows.length === 0) {
     return (
       <EmptyState
         icon={<SearchIcon className="size-5" />}
-        title="No differences match your filters"
-        description="Try clearing the search or change-type filters to see more rows."
+        title="No mismatches to show"
+        description="No values differ, or the search matches nothing."
       />
     )
   }
@@ -38,10 +38,10 @@ export function DifferencesTable({ rows }: { rows: DifferenceRow[] }) {
       <table className="w-full min-w-[720px] border-collapse text-sm">
         <thead>
           <tr className="border-b border-line text-left text-xs font-medium uppercase tracking-wide text-ink-faint">
-            <th scope="col" className="py-2.5 pr-4 font-medium">Tag Number</th>
-            <th scope="col" className="py-2.5 pr-4 font-medium">Column</th>
-            <th scope="col" className="py-2.5 pr-4 font-medium">Original value</th>
-            <th scope="col" className="py-2.5 pr-4 font-medium">Revised value</th>
+            <th scope="col" className="py-2.5 pr-4 font-medium">Tag / ID</th>
+            <th scope="col" className="py-2.5 pr-4 font-medium">Field</th>
+            <th scope="col" className="py-2.5 pr-4 font-medium">Input PDF</th>
+            <th scope="col" className="py-2.5 pr-4 font-medium">Output PDF</th>
             <th scope="col" className="py-2.5 pr-4 font-medium">Status</th>
             <th scope="col" className="py-2.5 pr-4 font-medium">PDF page (in / out)</th>
           </tr>
@@ -65,7 +65,11 @@ export function DifferencesTable({ rows }: { rows: DifferenceRow[] }) {
                     {row.errorMessage && <span className="text-xs text-ink-faint">{row.errorMessage}</span>}
                   </div>
                 </td>
-                <td className="py-2.5 pr-4 text-ink-soft">{row.originalPage ? `${row.originalPage} / ${row.revisedPage ?? "-"}` : "-"}</td>
+                <td className="py-2.5 pr-4 text-ink-soft">{row.originalPage ? (
+                  <button type="button" className="text-brand-700 underline" onClick={() => onView(row)}>
+                    {row.originalPage} / {row.revisedPage ?? '-'}
+                  </button>
+                ) : '-'}</td>
               </tr>
             )
           })}

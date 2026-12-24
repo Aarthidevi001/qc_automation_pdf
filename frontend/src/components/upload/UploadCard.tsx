@@ -1,6 +1,5 @@
 import { Card, CardBody, CardHeader } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
-import { Select } from '@/components/ui/Select'
 import { Button } from '@/components/ui/Button'
 import { AlertCircleIcon, FileIcon, XIcon } from '@/components/ui/icons'
 import { formatBytes } from '@/utils/format'
@@ -11,11 +10,11 @@ interface UploadCardProps {
   title: string
   subtitle: string
   slot: UseWorkbookSlotResult
-  accentLabel: 'Original' | 'Revised'
+  accentLabel: 'Input' | 'Output'
 }
 
 export function UploadCard({ title, subtitle, slot, accentLabel }: UploadCardProps) {
-  const { state, handleFile, selectSheet, reset } = slot
+  const { state, handleFile, reset } = slot
   const isBusy = state.status === 'reading'
 
   return (
@@ -23,7 +22,7 @@ export function UploadCard({ title, subtitle, slot, accentLabel }: UploadCardPro
       <CardHeader>
         <div>
           <div className="mb-1 flex items-center gap-2">
-            <Badge tone={accentLabel === 'Original' ? 'neutral' : 'brand'}>{accentLabel}</Badge>
+            <Badge tone={accentLabel === 'Input' ? 'neutral' : 'brand'}>{accentLabel}</Badge>
             {state.status === 'ready' && <Badge tone="added">Ready</Badge>}
           </div>
           <h3 className="text-sm font-semibold text-ink">{title}</h3>
@@ -66,16 +65,6 @@ export function UploadCard({ title, subtitle, slot, accentLabel }: UploadCardPro
           </div>
         )}
 
-        {state.workbook && state.workbook.sheetNames.length > 0 && (
-          <div>
-            <label className="mb-1.5 block text-xs font-medium text-ink-soft">Worksheet</label>
-            <Select
-              options={state.workbook.sheetNames}
-              value={state.selectedSheet ?? ''}
-              onChange={(e) => selectSheet(e.target.value)}
-            />
-          </div>
-        )}
       </CardBody>
     </Card>
   )

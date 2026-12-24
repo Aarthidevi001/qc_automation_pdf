@@ -80,6 +80,15 @@ export interface ComparisonResult {
   config: ComparisonConfig
   summary: ComparisonSummary
   differences: DifferenceRow[]
+  onlyInInput?: UnmatchedTag[]
+  onlyInOutput?: UnmatchedTag[]
+  identicalFiles?: boolean
+}
+
+export interface UnmatchedTag {
+  tagNumber: string
+  row: number
+  page?: number | null
 }
 
 /** Filters applied client-side to the differences table. */

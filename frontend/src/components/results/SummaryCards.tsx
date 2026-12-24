@@ -1,5 +1,4 @@
 import type { ComparisonSummary } from '@/types/domain'
-import { formatPercent } from '@/utils/format'
 import { cn } from '@/utils/cn'
 
 interface StatTileProps {
@@ -29,13 +28,12 @@ function StatTile({ label, value, tone, hint }: StatTileProps) {
 
 export function SummaryCards({ summary }: { summary: ComparisonSummary }) {
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-      <StatTile label="Tags compared" value={summary.totalTagsCompared} tone="neutral" />
-      <StatTile label="Changed" value={summary.changedCount} tone="changed" hint={formatPercent(summary.changedCount, summary.totalTagsCompared)} />
-      <StatTile label="Added" value={summary.addedCount} tone="added" />
-      <StatTile label="Removed" value={summary.removedCount} tone="removed" />
-      <StatTile label="Validation errors" value={summary.errorCount} tone="warn" />
-      <StatTile label="Unchanged" value={summary.unchangedCount} tone="neutral" />
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <StatTile label="Tags matched" value={summary.totalTagsCompared} tone="neutral" />
+      <StatTile label="Mismatched values" value={summary.changedCount} tone="changed" />
+      <StatTile label="Tags without mismatch" value={summary.unchangedCount} tone="added" />
+      <StatTile label="Missing in output" value={summary.removedCount} tone="removed" />
+      <StatTile label="Not in input" value={summary.addedCount} tone="warn" />
     </div>
   )
 }

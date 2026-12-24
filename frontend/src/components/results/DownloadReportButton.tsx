@@ -19,19 +19,17 @@ export function DownloadReportButton({ result }: { result: ComparisonResult }) {
     }
   }
 
-  const isPdf = result.differences.some((d) => d.originalPage)
   const base = import.meta.env.VITE_API_BASE_URL ?? '/api'
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      {isPdf &&
-        (['revised', 'original'] as const).map((side) => (
+      {(['revised', 'original'] as const).map((side) => (
           <a key={side} className="text-sm font-medium text-brand-700 underline" href={`${base}/comparisons/${result.id}/highlighted/${side}`} download>
             {side === 'revised' ? 'Highlighted output PDF' : 'Highlighted input PDF'}
           </a>
         ))}
     <Button variant="secondary" size="sm" icon={<DownloadIcon className="size-4" />} loading={isBuilding} onClick={() => void handleDownload()}>
-      Download report
+      Download Excel
     </Button>
     </div>
   )

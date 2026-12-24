@@ -44,7 +44,7 @@ export function Dropzone({ onFile, disabled, label }: DropzoneProps) {
         ref={inputRef}
         id={inputId}
         type="file"
-        accept=".xlsx,.xlsm,.xls,.pdf"
+        accept=".pdf"
         className="sr-only"
         disabled={disabled}
         onChange={(e) => {
@@ -64,7 +64,7 @@ export function Dropzone({ onFile, disabled, label }: DropzoneProps) {
         <span className="font-medium text-brand-700 underline decoration-brand-300 underline-offset-2">Browse</span>
         <span className="text-ink-faint"> or drag a file here</span>
       </label>
-      <p className="text-xs text-ink-faint">{label} · PDF, .xlsx, .xlsm</p>
+      <p className="text-xs text-ink-faint">{label} · PDF only</p>
     </div>
   )
 }

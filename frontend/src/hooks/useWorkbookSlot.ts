@@ -1,7 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import { comparisonApi } from '@/api'
 import type { UploadSlotState, WorkbookSlot } from '@/types/domain'
-import { isSupportedWorkbookFile } from '@/utils/workbook'
 
 const EMPTY_STATE: UploadSlotState = {
   status: 'idle',
@@ -23,8 +22,8 @@ export function useWorkbookSlot(slot: WorkbookSlot): UseWorkbookSlotResult {
 
   const handleFile = useCallback(
     async (file: File) => {
-      if (!isSupportedWorkbookFile(file)) {
-        setState({ ...EMPTY_STATE, status: 'error', error: 'Unsupported file type. Please upload a PDF or Excel file.' })
+      if (!file.name.toLowerCase().endsWith('.pdf')) {
+        setState({ ...EMPTY_STATE, status: 'error', error: 'Unsupported file type. Please upload a PDF file.' })
         return
       }
 
@@ -42,7 +41,7 @@ export function useWorkbookSlot(slot: WorkbookSlot): UseWorkbookSlotResult {
           status: 'error',
           workbook: null,
           selectedSheet: null,
-          error: error instanceof Error ? error.message : 'Could not read this workbook.',
+          error: error instanceof Error ? error.message : 'Could not read this PDF.',
         })
       }
     },
