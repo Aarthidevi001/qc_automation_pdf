@@ -67,6 +67,7 @@ class DifferenceRow(BaseModel):
     # column-level issues that aren't tied to a single row.
     originalRow: Optional[int] = None
     revisedRow: Optional[int] = None
+    markKey: Optional[str] = None
     originalPage: Optional[int] = None
     revisedPage: Optional[int] = None
 
@@ -81,12 +82,21 @@ class ComparisonSummary(BaseModel):
     columnsCompared: int
 
 
+class UnmatchedTag(BaseModel):
+    tagNumber: str
+    row: int
+    page: Optional[int] = None
+
+
 class ComparisonResult(BaseModel):
     id: str
     runAt: str
     config: ComparisonConfig
     summary: ComparisonSummary
     differences: list[DifferenceRow]
+    onlyInInput: list[UnmatchedTag] = Field(default_factory=list)
+    onlyInOutput: list[UnmatchedTag] = Field(default_factory=list)
+    identicalFiles: bool = False
 
 
 class ErrorResponse(BaseModel):
